@@ -1,0 +1,28 @@
+.upload_container {
+    padding-top: 20px;
+
+}
+
+.upload_label {
+    background-color: rgb(167, 167, 167);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.upload_content_container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    padding-top: 50px;
+}
+
+
+
+textarea {
+    resize: none;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
