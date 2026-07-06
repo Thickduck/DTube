@@ -4,22 +4,52 @@ body {
 
 .data_container {
     margin-left: 20px;
-    background-color: rgba(253, 141, 141, 0.7);
+    background-color: rgb(255, 186, 253);
     padding: 5px 0px 5px 10px;
     border-radius: 10px;
+}
+
+.line1 {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 20px;
+    align-items: center;
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+    align-items: center;
 }
 
 #video_player {
     margin: 20px;
     margin-bottom: 0px;
+    
 }
 
 #video_title {
-    padding-left: 20px;
     font-size: 32px;
     margin: 0;
+
 }
 
 #video_owner {
     padding-left: 20px;
+}
+
+.like_svg {
+    max-width: 20px;
+    height: auto;
+}
+
+.like {
+    margin: 0px;
+    all: unset;
+    cursor: pointer;
+}
+
+.btn_container {
+    display: flex;
+    gap: 5px;
 }

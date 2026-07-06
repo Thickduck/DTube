@@ -63,3 +63,11 @@ export async function getVideoById(vidId) {
     const data = result[0][0]
     return data
 }
+
+export async function getVideosOfOwner(owner) {
+    const result = await pool.query(`select * from videos where owner="${owner}"`)
+    const data = result[0]
+
+    return data
+}
+

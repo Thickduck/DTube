@@ -3,24 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dashboard</title>
     <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
-    <p>You have logged in!</p>
-    <button id="logout">Log Out</button>
-
-    <div class="upload_container">
-        <label for="video" class="upload_label" id="video_label">Upload a Video</label>
-        <input type="file" id="video" style="display: none;" accept="video/*">
-        <button type="submit" id="video_button">Upload</button>
-        <div class="upload_content_container">
-            <input type="text" placeholder="Title" id="video_title">
-            <textarea name="description" id="video_desc" rows="6" cols="50" placeholder="Video Description" maxlength="5000"></textarea>
+    <navbar class="navbar">
+        <div class="logo">
+            <a href="#">
+                <p>DTube</p>
+            </a>
         </div>
+        <ul>
+            <li>
+                <a href="../feed/feed.html">
+                    Feed
+                </a>
+            </li>
+                
+            <li><div class="log_out" id="log_out">Log Out</div></li>
+        </ul>
+    </navbar>
 
-        <a href="../feed/feed.html">Go to Feed</a>
-
+    <div class="container">
+        <div class="upload_container">
+            <label for="video" class="upload_label" id="video_label">Upload a Video</label>
+            <input type="file" id="video" style="display: none;" accept="video/*">
+            <button type="submit" id="video_button">Upload</button>
+            <div class="upload_content_container">
+                <input type="text" placeholder="Title" id="video_title">
+                <textarea name="description" id="video_desc" rows="6" cols="50" placeholder="Video Description" maxlength="5000"></textarea>
+            </div>
+    
+        </div>
+        <div class="videos_container" id="videos_container"></div>
+        <dialog class="change_dialog" id="change_dialog">
+            <h3>New Details</h3>
+            <div class="dialog_upload_container">
+                <textarea name="title" id="title" placeholder="New title"></textarea>
+            </div>
+            <button id="close_dialog">Close Modal</button>
+        </dialog>
     </div>
     
     <script src="dashboard.js" type="module"></script>

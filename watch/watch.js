@@ -5,6 +5,7 @@ const videoTitle = document.getElementById("video_title")
 const videoDesc = document.getElementById("video_desc")
 const videoOwner = document.getElementById("video_owner")
 const dataContainer = document.getElementById("data_container")
+const line1 = document.getElementById("line1")
 
 const queryString = window.location.search
 const urlParams = new URLSearchParams(queryString)
@@ -26,6 +27,7 @@ async function getMetaData(vidId) {
     const metadata = await response.json()
 
     dataContainer.style.width = (videoPlayer.clientWidth - 5).toString() + "px"
+    line1.style.width = (videoPlayer.clientWidth).toString() + "px"
 
     videoTitle.innerText = metadata.title
     videoDesc.innerText = metadata.description

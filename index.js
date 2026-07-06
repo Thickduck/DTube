@@ -8,7 +8,7 @@ import multer from "multer"
 import path from "path"
 import fs from "fs"
 
-import  { checkPassword, createUser, fetchFollowers, uploadVideo, fetchVideos, getVideoById } from "./database.js"
+import  { checkPassword, createUser, fetchFollowers, uploadVideo, fetchVideos, getVideoById, getVideosOfOwner } from "./database.js"
 import { authMiddleware } from "./middleware/middleware.js"
 
 const app = express()
@@ -82,13 +82,21 @@ app.get("/api/feed", authMiddleware, async (req, res) => {
     res.json({ videos: data })
 })
 
+app.get("/api/uploaded-videos", authMiddleware, async (req, res) => {
+    const userName = req.user.userName
+    const data = await getVideosOfOwner(userName)
+
+    console.log(data)
+    res.json(data)
+})
+
 
 app.get("/api/profile", authMiddleware, async (req, res) => {
     console.log("User Verified! ", req.user)
     const followers = await fetchFollowers(req.user.userName)
     req.user.followers = followers
     res.json(req.user)
-})
+})  
 
 
 app.get("/api/video-data/:vidId", authMiddleware, async (req, res) => {

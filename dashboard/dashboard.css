@@ -15,8 +15,17 @@
     gap: 10px;
     align-items: flex-start;
     padding-top: 50px;
+    margin-bottom: 10px;
 }
 
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+p {
+    margin: 0;
+}
 
 
 textarea {
@@ -25,4 +34,103 @@ textarea {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar li{
+    list-style-type: none;
+    cursor: none;
+    margin: 0;
+}
+
+.logo {
+    margin: 20px;
+    font-size: 30px;
+}
+
+
+.logo p {
+    margin: 0px;
+    cursor: none;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(255, 186, 253);
+    border-radius: 10px;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.navbar li:hover {
+    cursor: pointer;
+}
+.logo p:hover {
+    cursor: pointer;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.video_title {
+    font-size: 30px;
+}
+
+.video_card {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background-color: pink;
+    border: 1px solid black;
+    padding: 20px;
+}
+
+.video_date {
+    font-size: 10px;
+    color: rgba(0, 0, 0, 0.5);
+    margin-top: 10px;
+}
+
+.operations_container {
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 10px;
+    cursor: default;
+}
+
+.change {
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.delete {
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.change:hover {
+    cursor: pointer;
+}
+
+.delete:hover {
+    cursor: pointer;
+}
+
+.change_dialog {
+    border: none;
+    border-radius: 10px;
+}
+
+.change_dialog:focus {
+    outline: none;
 }

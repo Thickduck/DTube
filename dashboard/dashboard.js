@@ -1,14 +1,24 @@
 const token = localStorage.getItem("authToken")
-const logout_button = document.getElementById("logout")
+const logout_button = document.getElementById("log_out")
 
 const fileUpload = document.getElementById("video")
 const fileUploadLabel = document.getElementById("video_label")
 const fileUploadButton = document.getElementById("video_button")
-const videoGrid = document.getElementById("feed_container")
+const videoGrid = document.getElementById("videos_container")
+const dialogBox = document.getElementById("change_dialog")
+const closeDialog = document.getElementById("close_dialog")
+
+
+let change_btn
+let delete_btn
 
 fileUploadButton.style = "display: none;"
 
 let currentUserData = null;
+
+closeDialog.addEventListener("click", () => {
+    dialogBox.close()
+})
 
 // note to self: the request object must follow a strict set of rules
 const getData = async () => {
@@ -26,12 +36,25 @@ const getData = async () => {
     return await response.json()
 }
 
+const getVideos = async () => {
+    const response = await fetch("http://localhost:8000/api/uploaded-videos", {
+        headers: {
+            "Authorization": `Bearer ${token}`
+        },
+        method: "GET",
+    })
+
+    const data = await response.json()
+    return data
+}
+
 async function initDashboard() {
     if (!token) {
         window.location.replace("../login/login.html")
     }
-
+    
     else {
+        let videos
         try {
             const data = await getData()
             const p = document.createElement("p")
@@ -39,16 +62,85 @@ async function initDashboard() {
             document.body.append(p)
 
 
+            videos = await getVideos(data.userName)
+
         } catch (e) {
-            console.error("Invalid token format", e);
-            localStorage.removeItem("authToken");
-            window.location.replace("../login/login.html");
+            console.error("Server Fetch Error", e)
+        }
+        try {
+            for (let i = 0; i < videos.length; i++) {
+                let video_card = document.createElement("div")
+                video_card.className = "video_card"
+                const video = videos[i]
+
+                let date_modified = video.uploaded_at.split('-')
+                date_modified[2] = date_modified[2][0] + date_modified[2][1]
+
+                let date_string = ""
+                for (let i = 0; i < date_modified.length; i++) {
+                    date_string += date_modified[date_modified.length - i - 1]
+                    if(i != date_modified.length - 1) {
+                        date_string += "/"
+                    }
+                }
+
+                const title = document.createElement("p")
+                const desc = document.createElement("p")
+                const date = document.createElement("p")
+
+                change_btn = document.createElement("div")
+                delete_btn = document.createElement("div")
+
+                const operations_container = document.createElement("div")
+
+                title.className = "video_title"
+                title.innerText = video.title
+
+                desc.className = "video_desc"
+                desc.innerText = video.description
+
+                date.className = "video_date"
+                date.innerText = date_string
+                
+                change_btn.className = "change"
+                delete_btn.className = "delete"
+
+                change_btn.id = "change_btn"
+                delete_btn.id = "delete_btn"
+
+                change_btn.innerText = "Change"
+                delete_btn.innerText = "Delete"
+
+                change_btn.addEventListener("click", (event) => {
+                    dialogBox.showModal()
+                })
+
+                delete_btn.addEventListener("click", () => {
+                    console.log("Delete")
+                })
+
+                operations_container.className = "operations_container"
+                operations_container.appendChild(change_btn)
+                operations_container.appendChild(delete_btn)
+
+                video_card.appendChild(title)
+                video_card.appendChild(desc)
+                video_card.appendChild(date)
+                video_card.appendChild(operations_container)
+
+
+                videoGrid.appendChild(video_card)
+            }
+        }
+        catch (e) {
+            console.error("UI Rendering Error: ", e);
         }
     }
 }
 
 
-initDashboard()
+await initDashboard()
+
 
 // log out 
 logout_button.addEventListener("click", (event) => {
@@ -68,6 +160,8 @@ fileUpload.addEventListener("change", (event) => {
         fileUpload.textContent = "Upload a Video"
     }
 })
+
+
 
 // upload video
 fileUploadButton.addEventListener("click", async (event) => {
@@ -91,6 +185,7 @@ fileUploadButton.addEventListener("click", async (event) => {
         fileUploadButton.textContent = "Upload";
     }
 })
+
 
 
 const sendVideo = async (title, desc, owner) => { 
