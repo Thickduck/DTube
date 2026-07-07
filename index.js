@@ -8,14 +8,14 @@ import multer from "multer"
 import path from "path"
 import fs from "fs"
 
-import  { checkPassword, createUser, fetchFollowers, uploadVideo, fetchVideos, getVideoById, getVideosOfOwner } from "./database.js"
+import  { checkPassword, createUser, deleteVideo, fetchFollowers, updateVideoDetails, uploadVideo, fetchVideos, getVideoById, getVideosOfOwner } from "./database.js"
 import { authMiddleware } from "./middleware/middleware.js"
 
 const app = express()
 
 app.use(cors({
     origin: "*",
-    methods: ["GET", "POST", "OPTIONS"],
+    methods: ["GET", "POST", "PATCH", "DELETE","OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
@@ -133,6 +133,31 @@ app.get("/api/stream/:vidId", authMiddleware, async (req, res) => {
     const videoStream = fs.createReadStream(videoPath)
     videoStream.pipe(res)
 
+})
+
+
+app.patch("/api/update-video/:id", authMiddleware, (req, res) => {
+    try {
+        const vidId = req.params.id
+        updateVideoDetails(vidId, req.body.title, req.body.desc)
+        console.log("Updated")
+        res.json({ success: true })
+    } catch (e) {
+        console.log("Error ", e)
+        res.json({ success: false })
+    }
+})
+
+app.delete("/api/delete-video/:id", async (req, res) => {
+    const vidId = req.params.id
+    try {
+        const fileDir = deleteVideo(vidId).url
+        await fs.unlink("." + fileDir)
+        res.json({ success: true })
+    } catch(e) {
+        console.log(e)
+        res.json({ success: false })
+    }
 })
 
 

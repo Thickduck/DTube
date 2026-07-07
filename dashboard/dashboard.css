@@ -134,3 +134,17 @@ body {
 .change_dialog:focus {
     outline: none;
 }
+
+.title_box_dialog {
+    margin-top: 20px;
+}
+
+.desc_box_dialog {
+    margin-bottom: 10px;   
+}
+
+.dialog_upload_container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

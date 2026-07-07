@@ -71,3 +71,12 @@ export async function getVideosOfOwner(owner) {
     return data
 }
 
+export async function updateVideoDetails(id, newTitle, newDesc) {
+    const result = await pool.query(`update videos set title="${newTitle}", description="${newDesc}" where vidId=${id}`)
+}
+
+export async function deleteVideoAndReturnURL(id) {
+    // const result = await pool.query(`delete from videos where vidId=${id}`)
+    const fileDirQuery = await pool.query(`select url from videos where vidId=${id}`)
+    return fileDirQuery[0][0]
+}

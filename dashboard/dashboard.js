@@ -5,12 +5,20 @@ const fileUpload = document.getElementById("video")
 const fileUploadLabel = document.getElementById("video_label")
 const fileUploadButton = document.getElementById("video_button")
 const videoGrid = document.getElementById("videos_container")
+
 const dialogBox = document.getElementById("change_dialog")
 const closeDialog = document.getElementById("close_dialog")
-
+const submitDialog  = document.getElementById("submit_dialog")
+const title = document.getElementById("title_box_dialog")
+const desc = document.getElementById("desc_box_dialog")
 
 let change_btn
 let delete_btn
+
+
+window.addEventListener("load", () => {
+    localStorage.removeItem("mod_item")
+})
 
 fileUploadButton.style = "display: none;"
 
@@ -112,11 +120,13 @@ async function initDashboard() {
                 delete_btn.innerText = "Delete"
 
                 change_btn.addEventListener("click", (event) => {
+                    localStorage.setItem("mod_item", video.vidId)
                     dialogBox.showModal()
                 })
 
                 delete_btn.addEventListener("click", () => {
-                    console.log("Delete")
+                    localStorage.setItem("mod_item", video.vidId)
+
                 })
 
                 operations_container.className = "operations_container"
@@ -127,7 +137,7 @@ async function initDashboard() {
                 video_card.appendChild(desc)
                 video_card.appendChild(date)
                 video_card.appendChild(operations_container)
-
+                
 
                 videoGrid.appendChild(video_card)
             }
@@ -186,9 +196,30 @@ fileUploadButton.addEventListener("click", async (event) => {
     }
 })
 
+// submit changes
+submitDialog.addEventListener("click", async () => {
+    const newTitle = title.value
+    const newDesc = desc.value
+    const vidId = localStorage.getItem("mod_item")
+
+    const response = await fetch(`http://localhost:8000/api/update-video/${vidId}`, {
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        }, 
+        method: "PATCH",
+        body: JSON.stringify({
+            title: newTitle,
+            desc: newDesc
+        })
+    })
+
+    const res = await response.text()
+    console.log(res)
+})
 
 
-const sendVideo = async (title, desc, owner) => { 
+const sendVideo = async (title, desc, owner) => {
     const file = fileUpload.files[0]
     const formData = new FormData()
 
@@ -216,4 +247,17 @@ const sendVideo = async (title, desc, owner) => {
         console.log("you have an error you dumbfuck", e)
     }
 
+}
+
+
+async function deleteVideo(vidId) {
+    const response = await fetch("http://localhost:8000/api/delete-video/${vidId}", {
+        headers: {
+            "Authorization": `Bearer ${token}`
+        },
+        method: "DELETE"
+    })
+
+    const data = response.json()
+    console.log(data)
 }

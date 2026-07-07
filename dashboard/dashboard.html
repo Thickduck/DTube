@@ -14,7 +14,6 @@
             </a>
         </div>
         <ul>
-            <li>
                 <a href="../feed/feed.html">
                     Feed
                 </a>
@@ -37,11 +36,15 @@
         </div>
         <div class="videos_container" id="videos_container"></div>
         <dialog class="change_dialog" id="change_dialog">
-            <h3>New Details</h3>
+            <p>New Details</p>
             <div class="dialog_upload_container">
-                <textarea name="title" id="title" placeholder="New title"></textarea>
+                <input type="text" name="title_dialog" id="title_box_dialog" class="title_box_dialog"  placeholder="New Title">
+                <textarea name="description" id="desc_box_dialog" class="desc_box_dialog" rows="6" cols="50" placeholder="Video Description" maxlength="5000"></textarea>
             </div>
-            <button id="close_dialog">Close Modal</button>
+            <div class="dialog_button_container">
+                <button id="submit_dialog">Submit</button>
+                <button id="close_dialog">Close</button>
+            </div>
         </dialog>
     </div>
     
