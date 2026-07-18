@@ -148,3 +148,21 @@ body {
     flex-direction: column;
     gap: 10px;
 }
+
+
+.delete_dialog {
+    border: none;
+    border-radius: 10px;
+}
+
+.delete_dialog_button {
+    margin: 10px;
+}
+
+#delete_confirm_button {
+    padding: 10px;
+}
+
+#delete_close_button {
+    padding: 10px;
+}

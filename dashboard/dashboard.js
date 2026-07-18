@@ -11,6 +11,9 @@ const closeDialog = document.getElementById("close_dialog")
 const submitDialog  = document.getElementById("submit_dialog")
 const title = document.getElementById("title_box_dialog")
 const desc = document.getElementById("desc_box_dialog")
+const deleteDialog = document.getElementById("delete_dialog")
+const deleteConfirmButton = document.getElementById("delete_confirm_button")
+const deleteCloseButton = document.getElementById("delete_close_button")
 
 let change_btn
 let delete_btn
@@ -26,6 +29,10 @@ let currentUserData = null;
 
 closeDialog.addEventListener("click", () => {
     dialogBox.close()
+})
+
+deleteCloseButton.addEventListener("click", () => {
+    deleteDialog.close()
 })
 
 // note to self: the request object must follow a strict set of rules
@@ -126,7 +133,7 @@ async function initDashboard() {
 
                 delete_btn.addEventListener("click", () => {
                     localStorage.setItem("mod_item", video.vidId)
-
+                    deleteDialog.showModal()
                 })
 
                 operations_container.className = "operations_container"
@@ -214,8 +221,14 @@ submitDialog.addEventListener("click", async () => {
         })
     })
 
-    const res = await response.text()
-    console.log(res)
+    window.location.reload()
+})
+
+deleteConfirmButton.addEventListener("click", async () => {
+    const vidId = localStorage.getItem("mod_item")
+    await deleteVideo(vidId)
+    window.location.reload()
+    
 })
 
 
@@ -251,7 +264,7 @@ const sendVideo = async (title, desc, owner) => {
 
 
 async function deleteVideo(vidId) {
-    const response = await fetch("http://localhost:8000/api/delete-video/${vidId}", {
+    const response = await fetch(`http://localhost:8000/api/delete-video/${vidId}`, {
         headers: {
             "Authorization": `Bearer ${token}`
         },

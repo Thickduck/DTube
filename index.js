@@ -8,7 +8,7 @@ import multer from "multer"
 import path from "path"
 import fs from "fs"
 
-import  { checkPassword, createUser, deleteVideo, fetchFollowers, updateVideoDetails, uploadVideo, fetchVideos, getVideoById, getVideosOfOwner } from "./database.js"
+import  { checkPassword, fetchLikes, addLike, removeLike, createUser, deleteVideoAndReturnURL, fetchFollowers, updateVideoDetails, uploadVideo, fetchVideos, getVideoById, getVideosOfOwner, hasLiked } from "./database.js"
 import { authMiddleware } from "./middleware/middleware.js"
 
 const app = express()
@@ -135,6 +135,20 @@ app.get("/api/stream/:vidId", authMiddleware, async (req, res) => {
 
 })
 
+app.get("/api/has-liked/:vidId/:uId", authMiddleware, async (req, res) => {
+    const { vidId, uId } = req.params
+    const hasLiked_res = await hasLiked(vidId, uId)
+    if (hasLiked_res) res.json({ hasLiked: true })
+    else res.json({ hasLiked: false })
+})
+
+app.get("/api/fetch-likes/:id", authMiddleware, async (req, res) => {
+    const vidId = req.params.id
+    console.log(vidId)
+    const likes = await fetchLikes(vidId)
+    res.json({ likes: likes })
+})
+
 
 app.patch("/api/update-video/:id", authMiddleware, (req, res) => {
     try {
@@ -148,14 +162,41 @@ app.patch("/api/update-video/:id", authMiddleware, (req, res) => {
     }
 })
 
-app.delete("/api/delete-video/:id", async (req, res) => {
+app.post("/api/add-like/:vidId/:uId",authMiddleware, async (req, res) => {
+    const {vidId, uId} = req.params
+    const response = addLike(vidId, uId)
+    if (response == -1) {
+        res.json({ success: false })
+    }
+    res.json({ success: true })
+})
+
+app.delete("/api/remove-like/:vidId/:uId", authMiddleware, async (req, res) => {
+    const {vidId, uId} = req.params
+    const response = removeLike(vidId, uId)
+    if (response == -1) {
+        res.json({ success: false })
+    }
+    res.json({ success: true })
+})
+
+app.delete("/api/delete-video/:id", authMiddleware, async (req, res) => {
     const vidId = req.params.id
     try {
-        const fileDir = deleteVideo(vidId).url
-        await fs.unlink("." + fileDir)
+        const videoData = await deleteVideoAndReturnURL(vidId)
+        
+        if (videoData && videoData.url) {
+            const filePath = path.resolve(videoData.url)
+            if (fs.existsSync(filePath)) {
+                fs.unlinkSync(filePath)
+                console.log("File successfully deleted from server:", filePath)
+            } else {
+                console.log("Could not find file to delete at path:", filePath)
+            }
+        }
         res.json({ success: true })
     } catch(e) {
-        console.log(e)
+        console.log("Delete error: ", e)
         res.json({ success: false })
     }
 })

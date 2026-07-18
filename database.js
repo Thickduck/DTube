@@ -76,7 +76,42 @@ export async function updateVideoDetails(id, newTitle, newDesc) {
 }
 
 export async function deleteVideoAndReturnURL(id) {
-    // const result = await pool.query(`delete from videos where vidId=${id}`)
     const fileDirQuery = await pool.query(`select url from videos where vidId=${id}`)
+    const result = await pool.query(`delete from videos where vidId=${id}`)
     return fileDirQuery[0][0]
 }
+
+export async function removeLike(vidId, uId) {
+    const res = await pool.query(`delete from likes where vidId=${vidId} and userName="${uId}"`)
+}
+
+export async function addLike(vidId, uId) {
+    try {
+        const res = await pool.query(`insert into likes values(${vidId}, "${uId}")`)
+    } catch (e) {
+        return -1
+    }
+}
+
+export async function fetchLikes(vidId) {
+    const response = await pool.query(`select * from likes where vidId=${vidId}`)
+    const data = response[0]
+
+    let likes = 0
+    for (let i = 0; i < data.length; i++) {
+        likes++
+    }
+    return likes
+}
+
+export async function hasLiked(vidId, uId) {
+    const response = await pool.query(`select * from likes where userName="${uId}" and vidId=${vidId}`)
+    const data = response[0]
+    if (data.length === 0) {
+        return false
+    }
+    return true
+
+}
+
+hasLiked(2, "sriram")
